@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Subtitle Youtube</title>
+        <link href='https://fonts.googleapis.com/css?family=Nunito:400,300' rel='stylesheet' type='text/css'>
+        <link rel="stylesheet" href="main.css">
+    </head>
+    <body>
+        <div class="container">
+            <div class="app-header">
+                <h1 id="appTitle">Add Subtitle Youtube</h1>
+            </div>
+            <div id="loadingBox" class="loading-box">
+                <div class="loading-spinner"></div>
+                <span id="loadingText">Đang chạy...</span>
+            </div>
+            <div>
+            <fieldset></fieldset>
+            <div id="form_option" class="form-button">
+                <h3 style="margin-left:10% ;">(*)Chọn đúng luồng theo trạng thái video</h3>
+                <button type="button" id="add_All" class="button_form">Thêm tiêu đề + phụ đề (video mới)</button>
+                <button type="button" id="update_Title" class="button_form">Cập nhật tiêu đề + phụ đề (video cũ)</button>
+                <button type="button" id="add_Title_New_Ytb" class="button_form">Thêm tiêu đề + mô tả (YT mới)</button>
+                <button type="button" id="update_Title_New_Ytb" class="button_form">Cập nhật tiêu đề + mô tả (YT mới)</button>
+                <button type="button" id="add_Title" class="button_form hidden-admin-action temporarily-hidden">Thêm tiêu đề</button>
+                <button type="button" id="add_Subtitle" class="button_form hidden-admin-action temporarily-hidden">Thêm phụ đề</button>
+                <button type="button" id="add_Subtitle_With_Lang" class="button_form hidden-admin-action temporarily-hidden">Thêm phụ đề theo ngôn ngữ</button>
+                <div id="adminPanel" class="admin-panel">
+                    <label for="testAccessToken">Access token test (tùy chọn):</label>
+                    <input type="password" id="testAccessToken" placeholder="Dán access token nếu muốn dùng trực tiếp">
+                    <label for="oauthClientId">OAuth client_id:</label>
+                    <input type="text" id="oauthClientId" placeholder="Google OAuth client_id">
+                    <label for="oauthClientSecret">OAuth client_secret:</label>
+                    <input type="password" id="oauthClientSecret" placeholder="Google OAuth client_secret">
+                    <label for="oauthRefreshToken">OAuth refresh_token:</label>
+                    <input type="password" id="oauthRefreshToken" placeholder="Google OAuth refresh_token">
+                    <button type="button" id="save_test_token_btn" class="button_form">Lưu token/OAuth test</button>
+                    <button type="button" id="clear_test_token_btn" class="button_form">Xóa token/OAuth test</button>
+                    <button type="button" id="show_logs_btn" class="button_form">Xem log lỗi</button>
+                    <button type="button" id="clear_logs_btn" class="button_form">Xóa log lỗi</button>
+                    <textarea id="errorLogs" readonly rows="6" style="display:none; width:100%;"></textarea>
+                </div>
+                <fieldset></fieldset> 
+            </div>
+            <div id="form_add_title" class="add-title">
+                <div>
+                    <fieldset></fieldset>
+                    <label for="name">Tên trang tính (tùy chọn):</label>
+                    <input type="text" id="sheetNameTitle" name="sheetName">
+                    
+                    <label for="email" >Cột mã ngôn ngữ (tùy chọn):</label>
+                    <input type="text" id="columnLangIDTitle" name="langID" placeholder="language" style="text-transform:uppercase;">
+                
+                    <label for="password" >Cột tiêu đề (tùy chọn):</label>
+                    <input type="text" id="columnTitleTitle" name="title" placeholder="title" style="text-transform:uppercase;">
+    
+                    <label for="password"  >Cột mô tả (tùy chọn):</label>
+                    <input type="text" id="columnDescriptionTitle" name="description" placeholder="description" style="text-transform:uppercase;">
+    
+                </div>
+                <div class="row">
+                    <div class="column"><button  id="back_title_btn" class="button_form">Quay lại</button></div>
+                    <div class="column"><button type="submit" id="add_title_btn" class="button_form">Thêm tiêu đề</button></div>
+                </div>
+            </div>
+            <div id="form_update_title" class="add-title">
+                <div>
+                    <fieldset></fieldset>
+                    <label for="name">Tên trang tính (tùy chọn):</label>
+                    <input type="text" id="sheetNameTitleUpdate" name="sheetName">
+                    
+                    <label for="email" >Cột mã ngôn ngữ (tùy chọn):</label>
+                    <input type="text" id="columnLangIDTitleUpdate" name="langID" placeholder="language" style="text-transform:uppercase;">
+                
+                    <label for="password" >Cột tiêu đề (tùy chọn):</label>
+                    <input type="text" id="columnTitleTitleUpdate" name="title" placeholder="title" style="text-transform:uppercase;">
+    
+                    <label for="password"  >Cột mô tả (tùy chọn):</label>
+                    <input type="text" id="columnDescriptionTitleUpdate" name="description" placeholder="description" style="text-transform:uppercase;">
+    
+                    <label for="colTimeSubtitleTitleUpdate"  >Cột phụ đề (tùy chọn):</label>
+                    <input type="text" id="colTimeSubtitleTitleUpdate" name="colTimeSubtitle" placeholder="subtitle" style="text-transform:uppercase;">
+    
+                </div>
+                <div class="row">
+                    <div class="column"><button  id="back_update_title_btn" class="button_form">Quay lại</button></div>
+                    <div class="column"><button type="submit" id="update_title_btn" class="button_form">Cập nhật</button></div>
+                </div>
+            </div>
+            <div id="form_add_subtitle" class="add-subtitle">
+                <div>
+                    <h3 >(*)Trước khi thêm phụ đề thì phải xóa các ngôn ngữ sau: </h3>
+                    <h3 style="margin-left: 10px;">Philipines, Akan, Romania, Serbia(Chữ La tinh), Serbia(Chữ Kirin), Bhojpuri</h3>
+
+                    <fieldset></fieldset>
+                    <label for="name">Tên trang tính (tùy chọn):</label>
+                    <input type="text" id="sheetNameSubtitle" name="sheetName">
+
+                    <label for="columnSubtitle">Cột phụ đề/nội dung (tùy chọn):</label>
+                    <input type="text" id="columnSubtitle" name="Subtitle" placeholder="Ví dụ: D" style="text-transform:uppercase;">
+                </div>
+                <div class="row">
+                    <div class="column"><button type="submit" id="back_subtitle_btn" class="button_form">Quay lại</button></div>
+                    <div class="column"><button type="submit" id="add_subtitle_btn"class="button_form" >Thêm phụ đề</button></div>
+                </div>
+            </div>
+            <div id="form_add_subtitle_with_lang" class="add-subtitle-with-lang">
+                <div>
+                    <h3 >(*)Trước khi thêm phụ đề thì phải xóa các ngôn ngữ sau: </h3>
+                    <h3 style="margin-left: 10px;">Philipines, Akan, Romania, Serbia(Chữ La tinh), Serbia(Chữ Kirin), Bhojpuri</h3>
+
+                    <fieldset></fieldset>
+                    <label for="name">Tên trang tính (tùy chọn):</label>
+                    <input type="text" id="sheetNameSubtitleWithLang" name="sheetName">
+
+                    <label for="email" >Cột mã ngôn ngữ (tùy chọn):</label>
+                    <input type="text" id="columnLangSubtitleWithLang" name="langID" placeholder="language" style="text-transform:uppercase;">
+
+                    <label for="text"  >Cột phụ đề (tùy chọn):</label>
+                    <input type="text" id="colTimeSubtitleWithLang" name="colTimeSubtitle" placeholder="subtitle" style="text-transform:uppercase;">
+
+                </div>
+                <div class="row">
+                    <div class="column"><button type="submit" id="back_subtitle_with_lang_btn" class="button_form">Quay lại</button></div>
+                    <div class="column"><button type="submit" id="add_subtitle_with_lang_btn"class="button_form" >Thêm phụ đề</button></div>
+                </div>
+            </div>
+            <div id="form_add_all" class="add-all">
+                <div>
+                    <h3 >(*)Trước khi thêm phụ đề thì phải xóa các ngôn ngữ sau: </h3>
+                    <h3 style="margin-left: 10px;">Philipines, Akan, Romania, Serbia(Chữ La tinh), Serbia(Chữ Kirin), Bhojpuri</h3>
+                    <label for="name">Tên trang tính (tùy chọn):</label>
+                    <input type="text" id="sheetNameAll" name="sheetName">
+                    
+                    <label for="email" >Cột mã ngôn ngữ (tùy chọn):</label>
+                    <input type="text" id="columnLangIDAll" name="langID" placeholder="language" style="text-transform:uppercase;">
+                
+                    <label for="password" >Cột tiêu đề (tùy chọn):</label>
+                    <input type="text" id="columnTitleAll" name="title" placeholder="title" style="text-transform:uppercase;">
+    
+                    <label for="password"  >Cột mô tả (tùy chọn):</label>
+                    <input type="text" id="columnDescriptionAll" name="description" placeholder="description" style="text-transform:uppercase;">
+    
+                    <label for="password"  >Cột phụ đề (tùy chọn):</label>
+                    <input type="text" id="colTimeSubtitleAll" name="colTimeSubtitle" placeholder="subtitle" style="text-transform:uppercase;">
+                </div>
+                <div class="row">
+                    <div class="column"><button type="submit" id="back_all_btn"  class="button_form">Quay lại</button></div>
+                    <div class="column"><button type="submit" id="add_all_btn" class="button_form">Thêm mới</button></div>
+                </div>
+            </div>
+            <button type="button" id="save_config_btn" class="button_form">Lưu dữ liệu</button>
+            <button type="button" id="test_sheet_btn" class="button_form">Test connect Google Sheet</button>
+            <div class="author-box">
+                <span>Author</span>
+                <strong>vuongkma.dev</strong>
+                <a href="mailto:vuongkma.dev@gmail.com">vuongkma.dev@gmail.com</a>
+                <span id="appVersion" class="app-version">version:</span>
+            </div>
+        </div>
+        <script src="popup.js" ></script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+{
+    "name": "Subtitle Youtube Genesiscreatorcollective",
+    "description": "Thêm ngôn ngữ tiêu đề!",
+    "version": "1.1.0",
+    "manifest_version": 3,
+    "background": {
+        "service_worker": "background.js",
+        "mode": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://studio.youtube.com/*",
+                "https://artists.spotify.com/*"
+            ],
+            "all_frames": true,
+            "js": ["injectScript.js", "content_script.js"]
+        }
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "host_permissions": [
+        "https://studio.youtube.com/*",
+        "https://docs.google.com/*",
+        "https://accounts.google.com/*",
+        "https://sheets.googleapis.com/*",
+        "https://oauth2.googleapis.com/*"
+    ],
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "sidePanel",
+        "identity",
+        "identity.email"
+    ],
+    "side_panel": {
+        "default_path": "index.html"
+    },
+    "oauth2": {
+        "client_id": "582395658730-ivo9hi6shkbbuhj4qi5vsema1bd1bbsb.apps.googleusercontent.com",
+        "scopes": ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+    },
+    "action": {
+        "default_icon": {
+            "64": "icon_64.png",
+            "48": "icon_48.png",
+            "128": "icon_128.png",
+            "256": "icon_256.png"
+        }
+    },
+    "icons": {
+        "64": "icon_64.png",
+        "48": "icon_48.png",
+        "128": "icon_128.png",
+        "256": "icon_256.png"
+    }
+}
